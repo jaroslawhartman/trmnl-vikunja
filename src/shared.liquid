@@ -30,6 +30,8 @@
       {% if completed_tasks == nil %}{% assign completed_tasks = completed.items %}{% endif %}
       {% assign show_completed = trmnl.plugin_settings.custom_fields_values.done_today %}
       {% if tasks != nil and completed_tasks != nil %}{% if show_completed == 'true' or show_completed == true %}{% assign tasks = tasks | concat: completed_tasks %}{% endif %}{% endif %}
+      {% assign favorites_only = trmnl.plugin_settings.custom_fields_values.favorites_only %}
+      {% if tasks != nil %}{% if favorites_only == 'true' or favorites_only == true %}{% assign tasks = tasks | where: 'is_favorite', true %}{% endif %}{% endif %}
       <div class="vikunja-project {% if compact %}label{% else %}title title--small{% endif %}">{{ project.title | default: selection | escape }}</div>
       {% if project.title == blank or tasks == nil %}
         <div class="item description">Unable to load project or tasks. Check IDs, token and filter.</div>

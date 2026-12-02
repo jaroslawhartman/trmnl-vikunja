@@ -9,6 +9,7 @@ Display tasks from your [Vikunja](https://vikunja.io/) projects on a [TRMNL](htt
 - Show up to six projects, in the order configured.
 - Display tasks with checkboxes and up to two levels of indented subtasks.
 - Optionally show tasks completed today with checked boxes and strike-through text.
+- Optionally show only tasks favorited by the API token's user.
 - Apply an optional Vikunja filter, such as `priority >= 3`.
 - Use full, half-horizontal, half-vertical, or quadrant layouts. The full view flows down the left column, then into the right.
 
@@ -28,6 +29,7 @@ TRMNL must be able to reach your Vikunja server. Create a Vikunja API token with
 | API Token | A Vikunja API token with read access. |
 | Projects and views | Comma-separated `project ID:view ID` pairs, such as `8:53, 12:68`. |
 | Done today | Enable to display tasks completed today. |
+| Favorites only | Enable to show only tasks starred by the API token's user. |
 | Advanced filter | Optional [Vikunja API filter](https://vikunja.io/docs/filters/), for example `priority >= 3`. |
 
 ### Finding the project and view IDs
@@ -47,6 +49,7 @@ Here, the project ID is **8** and the view ID is **53**, so enter `8:53` in **Pr
 - Open tasks are requested in the selected view's `position` order. The selected view's own filters also apply.
 - Completed-today tasks are fetched separately because the selected view may hide completed tasks. They appear after open tasks at their nesting level; their view-specific positions are unavailable from that endpoint. The separate request runs even when the switch is off, but its tasks are not displayed.
 - Today is calculated using the TRMNL account's time zone. The advanced filter applies to both open and completed tasks.
+- Favorites are filtered in the plugin after fetching tasks, not through the advanced filter. The first-page limit therefore applies before favorites are selected. A favorited child whose parent is not favorited appears as a root task.
 - Up to two subtask levels are displayed. A task whose parent is not in the returned results appears as a root task; deeper descendants are not displayed.
 - Only the first page of each task request is fetched, with up to 100 tasks per request, subject to server limits. Content that exceeds the screen is clipped.
 - Project names and view IDs are not automatically resolved. If a project or view fails to load, check the IDs, token permissions, filter, server reachability, and TRMNL plugin logs.
